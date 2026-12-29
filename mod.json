@@ -1,0 +1,52 @@
+{
+	"geode": "6.2.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"id": "gael7soy.more_things",
+	"name": "More Things",
+	"version": "v1.0.0",
+	"developer": "Gael7Soy",
+	"description": "Mega-mod con Mod Menu personalizable, previews expandidas, música extra para Jukebox e importador de TPs en More Icons.",
+	"dependencies": {
+		"geode.node-ids": {
+			"version": ">=1.25.1",
+			"required": true
+		},
+		"cheeseworks.rats-library": {
+			"version": ">=1.0.0",
+			"required": true
+		},
+		"alphalaneous.alphas_geode_utils": {
+			"version": ">=1.3.0-beta.4",
+			"required": true
+		},
+		"prevter.imageplus": {
+			"version": ">=1.2.3",
+			"required": true
+		},
+		"fleym.nongd": {
+			"version": ">=3.9.1",
+			"required": false
+		},
+		"hiimjustin000.more_icons": {
+			"version": ">=3.0.2",
+			"required": false
+		},
+		"geode.texture-loader": {
+			"version": ">=1.12.0",
+			"required": false
+		}
+	},
+	"settings": {
+		"menu-keybind": {
+			"name": "Tecla para abrir el Mod Menu",
+			"description": "Elige la tecla para abrir o cerrar el Mod Menu de More Things.",
+			"type": "keybind",
+			"default": "Tab"
+		}
+	}
+}
