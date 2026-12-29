@@ -1,0 +1,32 @@
+{
+  "name": "More Things",
+  "version": 1,
+  "songs": {
+    "76743": [
+      {
+        "name": "Isolation x Orgullosamente Mexicano",
+        "author": "Limbo Mashup",
+        "url": "https://raw.githubusercontent.com/gael2ian2-blip/More-Things/main/songs/76743.mp3"
+      }
+    ],
+    "706716": [
+      {
+        "name": "I Can't Fix You x Orgullosamente Mexicano",
+        "author": "Mashups Bien Machin",
+        "url": "https://raw.githubusercontent.com/gael2ian2-blip/More-Things/main/songs/706716.mp3"
+      }
+    ],
+    "467339": [
+      {
+        "name": "At the Speed of Light x Thick Of It",
+        "author": "Bloodbath Mashup",
+        "url": "https://raw.githubusercontent.com/gael2ian2-blip/More-Things/main/songs/467339_thick_of_it.mp3"
+      },
+      {
+        "name": "At the Speed of Light x One Little Pigeon",
+        "author": "datsensei",
+        "url": "https://raw.githubusercontent.com/gael2ian2-blip/More-Things/main/songs/467339_pigeon.mp3"
+      }
+    ]
+  }
+}
