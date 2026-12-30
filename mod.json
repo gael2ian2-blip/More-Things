@@ -8,7 +8,7 @@
 	"name": "More Things",
 	"version": "v1.0.1",
 	"developer": "Gael7Soy",
-	"description": "The ultimate mega-mod with a customizable Mod Menu, Gofles (Google) + GeoAI, Expanded Mod Previews, More Icons TP Importer, XXLify 100X and Jukebox Catalog.",
+	"description": "The ultimate mega-mod with a customizable Mod Menu, Gofles + GeoAI, Expanded Mod Previews, More Icons TP Importer, XXLify 100X and Jukebox Catalog.",
 	"dependencies": {
 		"geode.node-ids": {
 			"version": ">=1.25.1",
