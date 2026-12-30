@@ -18,7 +18,7 @@ protected:
 
     bool setup(std::string modId) override;
     void loadPreviewIndex(int index);
-    void displayImageFromFile(const std::filesystem::path& path);
+    void displayImageFromFile(const std::string& pathStr);
     void onPrevImage(CCObject* sender);
     void onNextImage(CCObject* sender);
 
