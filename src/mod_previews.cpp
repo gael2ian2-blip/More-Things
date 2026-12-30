@@ -1,4 +1,5 @@
 #include "mod_previews.hpp"
+#include <asp/fs.hpp>
 
 ExpandedPreviewsPopup* ExpandedPreviewsPopup::create(const std::string& modId) {
     auto ret = new ExpandedPreviewsPopup();
@@ -52,7 +53,7 @@ void ExpandedPreviewsPopup::loadPreviewIndex(int index) {
     m_counterLabel->setString(fmt::format("Cargando preview #{}...", m_currentIndex).c_str());
 
     std::string url = fmt::format(
-        "https://raw.githubusercontent.com/gael2ian2-blip/More-Things/main/previews/{}/preview-{}.webp",
+        "https://raw.githubusercontent" ".com/gael2ian2-blip/More-Things/main/previews/{}/preview-{}.webp",
         m_modId,
         m_currentIndex
     );
@@ -61,16 +62,17 @@ void ExpandedPreviewsPopup::loadPreviewIndex(int index) {
     (void)asp::fs::createDirAll(cacheDir);
     auto localFile = cacheDir / fmt::format("preview-{}.webp", m_currentIndex);
 
-    if (asp::fs::exists(localFile)) {
+    if (localFile.exists()) {
         this->displayImageFromFile(localFile.string());
         return;
     }
 
     auto req = web::WebRequest();
-    m_webListener.bind([this, localFile, index](web::WebTask::Event* e) {
-        if (web::WebResponse* res = e->getValue()) {
-            if (res->ok()) {
-                if (res->into(localFile)) {
+    m_webListener.spawn(
+        req.get(url),
+        [this, localFile, index](web::WebResponse res) {
+            if (res.ok()) {
+                if (res.into(localFile)) {
                     this->displayImageFromFile(localFile.string());
                 }
             } else {
@@ -84,8 +86,7 @@ void ExpandedPreviewsPopup::loadPreviewIndex(int index) {
                 }
             }
         }
-    });
-    m_webListener.setFilter(req.get(url));
+    );
 }
 
 void ExpandedPreviewsPopup::displayImageFromFile(const std::string& pathStr) {
@@ -109,7 +110,6 @@ void ExpandedPreviewsPopup::displayImageFromFile(const std::string& pathStr) {
         m_counterLabel->setString(fmt::format("Preview #{} (More Things Gallery)", m_currentIndex).c_str());
     }
 }
-
 
 void ExpandedPreviewsPopup::onPrevImage(CCObject*) {
     if (m_currentIndex > 1) {
