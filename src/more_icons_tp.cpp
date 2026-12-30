@@ -5,7 +5,7 @@
 
 TPImporterPopup* TPImporterPopup::create() {
     auto ret = new TPImporterPopup();
-    if (ret && ret->initAnchored(380.f, 260.f)) {
+    if (ret && ret->init()) {
         ret->autorelease();
         return ret;
     }
@@ -13,7 +13,9 @@ TPImporterPopup* TPImporterPopup::create() {
     return nullptr;
 }
 
-bool TPImporterPopup::setup() {
+bool TPImporterPopup::init() {
+    if (!Popup::init(380.f, 260.f)) return false;
+
     std::string title = fmt::format("More Things {}", Mod::get()->getVersion().toString());
     this->setTitle(title);
 
