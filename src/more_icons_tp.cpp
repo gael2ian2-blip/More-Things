@@ -1,6 +1,7 @@
 #include "more_icons_tp.hpp"
 #include <Geode/modify/CCLayer.hpp>
 #include <Geode/utils/file.hpp>
+#include <asp/fs.hpp>
 
 TPImporterPopup* TPImporterPopup::create() {
     auto ret = new TPImporterPopup();
@@ -127,7 +128,7 @@ void TPImporterPopup::onInstallPack(CCObject* sender) {
     btn->setNormalImage(checkSpr);
 
     bool hasTextureLoader = Loader::get()->isModLoaded("geode.texture-loader");
-    std::filesystem::path targetDir;
+    asp::fs::Path targetDir;
 
     if (hasTextureLoader) {
         auto tlMod = Loader::get()->getLoadedMod("geode.texture-loader");
@@ -137,25 +138,24 @@ void TPImporterPopup::onInstallPack(CCObject* sender) {
         targetDir = miMod->getConfigDir() / "icon";
     }
 
-    std::filesystem::create_directories(targetDir);
+    (void)asp::fs::createDirAll(targetDir);
 
     auto req = web::WebRequest();
-    m_downloadListener.bind([this, targetDir, packName](web::WebTask::Event* e) {
-        if (web::WebResponse* res = e->getValue()) {
-            if (res->ok()) {
-                auto zipPath = targetDir.parent_path() / "temp_pack.zip";
-                auto writeRes = res->into(zipPath);
-                if (writeRes) {
+    m_downloadListener.spawn(
+        req.get(url),
+        [this, targetDir, packName](web::WebResponse res) {
+            if (res.ok()) {
+                auto zipPath = targetDir.parent().value() / "temp_pack.zip";
+                if (res.into(zipPath)) {
                     (void)file::Unzip::intoDir(zipPath, targetDir, true);
-                    std::filesystem::remove(zipPath);
+                    (void)asp::fs::removeFile(zipPath);
                     this->handlePostInstall(packName);
                 }
             } else {
                 m_statusLabel->setString("Error al descargar el pack desde GitHub.");
             }
         }
-    });
-    m_downloadListener.setFilter(req.get(url));
+    );
 }
 
 void TPImporterPopup::handlePostInstall(const std::string& packName) {
@@ -176,7 +176,7 @@ void TPImporterPopup::handlePostInstall(const std::string& packName) {
 }
 
 void TPImporterPopup::onRestartGame(CCObject*) {
-    geode::utils::game::restart();
+    geode::utils::game::restart(true);
 }
 
 class $modify(MoreIconsHookLayer, CCLayer) {
