@@ -16,14 +16,14 @@ struct TPPackEntry {
     std::vector<std::string> previewIcons;
 };
 
-class TPImporterPopup : public geode::Popup<> {
+class TPImporterPopup : public geode::Popup {
 protected:
     ScrollLayer* m_scrollLayer = nullptr;
     CCMenuItemSpriteExtra* m_restartBtn = nullptr;
     CCLabelBMFont* m_statusLabel = nullptr;
     TaskHolder<web::WebResponse> m_downloadListener;
 
-    bool setup() override;
+    bool init();
     void populateList(const std::vector<TPPackEntry>& packs);
     void onPreviewPack(CCObject* sender);
     void onInstallPack(CCObject* sender);
