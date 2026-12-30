@@ -3,7 +3,7 @@
 
 ExpandedPreviewsPopup* ExpandedPreviewsPopup::create(const std::string& modId) {
     auto ret = new ExpandedPreviewsPopup();
-    if (ret && ret->initAnchored(380.f, 250.f, modId)) {
+    if (ret && ret->init(modId)) {
         ret->autorelease();
         return ret;
     }
@@ -11,7 +11,9 @@ ExpandedPreviewsPopup* ExpandedPreviewsPopup::create(const std::string& modId) {
     return nullptr;
 }
 
-bool ExpandedPreviewsPopup::setup(std::string modId) {
+bool ExpandedPreviewsPopup::init(std::string modId) {
+    if (!Popup::init(380.f, 250.f)) return false;
+
     m_modId = modId;
     this->setTitle(fmt::format("Previews: {}", m_modId));
 
