@@ -58,11 +58,11 @@ void ExpandedPreviewsPopup::loadPreviewIndex(int index) {
     );
 
     auto cacheDir = Mod::get()->getSaveDir() / "previews_cache" / m_modId;
-    std::filesystem::create_directories(cacheDir);
+    (void)asp::fs::createDirAll(cacheDir);
     auto localFile = cacheDir / fmt::format("preview-{}.webp", m_currentIndex);
 
-    if (std::filesystem::exists(localFile)) {
-        this->displayImageFromFile(localFile);
+    if (asp::fs::exists(localFile)) {
+        this->displayImageFromFile(localFile.string());
         return;
     }
 
@@ -71,7 +71,7 @@ void ExpandedPreviewsPopup::loadPreviewIndex(int index) {
         if (web::WebResponse* res = e->getValue()) {
             if (res->ok()) {
                 if (res->into(localFile)) {
-                    this->displayImageFromFile(localFile);
+                    this->displayImageFromFile(localFile.string());
                 }
             } else {
                 if (index > 1) {
@@ -88,13 +88,13 @@ void ExpandedPreviewsPopup::loadPreviewIndex(int index) {
     m_webListener.setFilter(req.get(url));
 }
 
-void ExpandedPreviewsPopup::displayImageFromFile(const std::filesystem::path& path) {
+void ExpandedPreviewsPopup::displayImageFromFile(const std::string& pathStr) {
     if (m_previewSprite) {
         m_previewSprite->removeFromParent();
         m_previewSprite = nullptr;
     }
 
-    m_previewSprite = CCSprite::create(path.string().c_str());
+    m_previewSprite = CCSprite::create(pathStr.c_str());
     if (m_previewSprite) {
         auto winSize = m_mainLayer->getContentSize();
         float maxW = 300.f;
@@ -109,6 +109,7 @@ void ExpandedPreviewsPopup::displayImageFromFile(const std::filesystem::path& pa
         m_counterLabel->setString(fmt::format("Preview #{} (More Things Gallery)", m_currentIndex).c_str());
     }
 }
+
 
 void ExpandedPreviewsPopup::onPrevImage(CCObject*) {
     if (m_currentIndex > 1) {
