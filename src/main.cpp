@@ -23,13 +23,15 @@ struct MenuState {
     int selectedTab = 0;
 } g_menu;
 
-class MoreThingsMenuPopup : public geode::Popup<> {
+class MoreThingsMenuPopup : public geode::Popup {
 protected:
     CCScale9Sprite* m_bgPanel = nullptr;
     CCLayer* m_contentArea = nullptr;
     TextInput* m_tabInput = nullptr;
 
-    bool setup() override {
+    bool init() {
+        if (!Popup::init(420.f, 260.f)) return false;
+
         this->setTitle(fmt::format("More Things {}", Mod::get()->getVersion().toString()));
         auto winSize = m_mainLayer->getContentSize();
 
@@ -204,7 +206,7 @@ protected:
 public:
     static MoreThingsMenuPopup* create() {
         auto ret = new MoreThingsMenuPopup();
-        if (ret && ret->initAnchored(420.f, 260.f)) {
+        if (ret && ret->init()) {
             ret->autorelease();
             return ret;
         }
@@ -248,7 +250,7 @@ $on_mod(Loaded) {
         if (indexes.isArray()) {
             bool exists = false;
             for (const auto& item : indexes.asArray().unwrap()) {
-                if (item.asString().unwrapOr("") == myIndexUrl) {exists = true;
+if (item.asString().unwrapOr("") == myIndexUrl) {
 exists = true;
 break;
 }
