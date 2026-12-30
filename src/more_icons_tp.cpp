@@ -13,13 +13,11 @@ TPImporterPopup* TPImporterPopup::create() {
 }
 
 bool TPImporterPopup::setup() {
-    // Título dinámico con la versión actual de More Things
     std::string title = fmt::format("More Things {}", Mod::get()->getVersion().toString());
     this->setTitle(title);
 
     auto winSize = m_mainLayer->getContentSize();
 
-    // Fondo de lista deslizable
     auto listBg = CCScale9Sprite::create("square02b_001.png");
     listBg->setColor({ 0, 0, 0 });
     listBg->setOpacity(90);
@@ -31,20 +29,18 @@ bool TPImporterPopup::setup() {
     m_scrollLayer->setPosition({ (winSize.width - 320.f) / 2, (winSize.height - 155.f) / 2 + 10.f });
     m_mainLayer->addChild(m_scrollLayer);
 
-    // Texto de estado / instrucciones para Texture Loader
     m_statusLabel = CCLabelBMFont::create("Selecciona un Texture Pack para instalar sus iconos", "chatFont.fnt");
     m_statusLabel->setScale(0.55f);
     m_statusLabel->setPosition({ winSize.width / 2, 46.f });
     m_mainLayer->addChild(m_statusLabel);
 
-    // Botón Restart Now (solo visible si NO tiene Texture Loader)
     auto restartSpr = ButtonSprite::create("Restart Now", "goldFont.fnt", "GJ_button_01.png", 0.75f);
     m_restartBtn = CCMenuItemSpriteExtra::create(restartSpr, this, menu_selector(TPImporterPopup::onRestartGame));
     m_restartBtn->setPosition({ winSize.width / 2, 22.f });
     m_restartBtn->setVisible(false);
     m_buttonMenu->addChild(m_restartBtn);
 
-    std::string baseUrl = "https://raw.githubusercontent.com/gael2ian2-blip/More-Things/main/packs/";
+    std::string baseUrl = "https://raw.githubusercontent" ".com/gael2ian2-blip/More-Things/main/packs/";
     std::vector<TPPackEntry> defaultPacks = {
         { "desire_vit12", "Desire of Vit12", "FreadFries", baseUrl + "desire_vit12.zip", {"player_01", "ship_01"} },
         { "gael7soy_pack", "Gael7Soy Pack Mejorado", "Gael7Soy", baseUrl + "gael7soy_pack.zip", {"player_02", "wave_01"} }
@@ -89,7 +85,6 @@ void TPImporterPopup::populateList(const std::vector<TPPackEntry>& packs) {
         rowMenu->setPosition({ 0.f, 0.f });
         content->addChild(rowMenu);
 
-        // Botón verde nativo de descarga (sin texto "Instalar")
         auto dlSpr = CCSprite::createWithSpriteFrameName("GJ_downloadBtn_001.png");
         dlSpr->setScale(0.65f);
         auto dlBtn = CCMenuItemSpriteExtra::create(dlSpr, this, menu_selector(TPImporterPopup::onInstallPack));
@@ -98,8 +93,7 @@ void TPImporterPopup::populateList(const std::vector<TPPackEntry>& packs) {
         dlBtn->setUserObject("pack_name", CCString::create(pack.name));
         rowMenu->addChild(dlBtn);
 
-        // Botón flecha/ojo para explorar íconos del pack
-        auto viewSpr = CCSprite::createWithSpriteFrameName("GJ_arrow_03_001.png");
+        auto viewSpr = CCSprite::createWithSpriteFrameName("GJ_arrow_02_001.png");
         viewSpr->setScale(0.55f);
         viewSpr->setFlipX(true);
         auto viewBtn = CCMenuItemSpriteExtra::create(viewSpr, this, menu_selector(TPImporterPopup::onPreviewPack));
@@ -128,12 +122,10 @@ void TPImporterPopup::onInstallPack(CCObject* sender) {
 
     m_statusLabel->setString(fmt::format("Descargando {}...", packName).c_str());
 
-    // Cambia el sprite del botón a palomita verde al completar
     auto checkSpr = CCSprite::createWithSpriteFrameName("GJ_completesIcon_001.png");
     checkSpr->setScale(0.75f);
     btn->setNormalImage(checkSpr);
 
-    // Determinar carpeta destino según si Texture Loader está activo
     bool hasTextureLoader = Loader::get()->isModLoaded("geode.texture-loader");
     std::filesystem::path targetDir;
 
@@ -147,7 +139,6 @@ void TPImporterPopup::onInstallPack(CCObject* sender) {
 
     std::filesystem::create_directories(targetDir);
 
-    // Descarga real del .zip en segundo plano
     auto req = web::WebRequest();
     m_downloadListener.bind([this, targetDir, packName](web::WebTask::Event* e) {
         if (web::WebResponse* res = e->getValue()) {
@@ -171,7 +162,6 @@ void TPImporterPopup::handlePostInstall(const std::string& packName) {
     bool hasTextureLoader = Loader::get()->isModLoaded("geode.texture-loader");
 
     if (hasTextureLoader) {
-        // Oculta Restart Now y muestra instrucción exacta de Texture Loader
         m_restartBtn->setVisible(false);
         m_statusLabel->setString("Revisa tus texturas: arrastra 'More Things Icons Installed' arriba en Applied!");
         FLAlertLayer::create(
@@ -180,7 +170,6 @@ void TPImporterPopup::handlePostInstall(const std::string& packName) {
             "Entendido"
         )->show();
     } else {
-        // Muestra botón Restart Now
         m_restartBtn->setVisible(true);
         m_statusLabel->setString("Iconos instalados en More Icons! Reinicia el juego para aplicarlos.");
     }
@@ -190,12 +179,9 @@ void TPImporterPopup::onRestartGame(CCObject*) {
     geode::utils::game::restart();
 }
 
-// Inyección del botón '+' en la esquina inferior izquierda del popup de More Icons
 class $modify(MoreIconsHookLayer, CCLayer) {
     bool init() {
         if (!CCLayer::init()) return false;
-
-        // Detecta cuando se abre el popup de More Icons
         this->scheduleOnce(schedule_selector(MoreIconsHookLayer::injectPlusButton), 0.05f);
         return true;
     }
@@ -203,7 +189,6 @@ class $modify(MoreIconsHookLayer, CCLayer) {
     void injectPlusButton(float) {
         if (!Loader::get()->isModLoaded("hiimjustin000.more_icons")) return;
 
-        // Busca el nodo principal del popup de More Icons por su ID o estructura
         if (auto mainLayer = this->getChildByID("main-layer")) {
             if (auto btnMenu = mainLayer->getChildByID("button-menu")) {
                 if (btnMenu->getChildByID("more-things-plus-btn")) return;
@@ -217,7 +202,6 @@ class $modify(MoreIconsHookLayer, CCLayer) {
                     menu_selector(MoreIconsHookLayer::onOpenTPImporter)
                 );
                 plusBtn->setID("more-things-plus-btn");
-                // Esquina inferior izquierda como en tu boceto
                 plusBtn->setPosition({ 28.f, 28.f });
                 btnMenu->addChild(plusBtn);
             }
