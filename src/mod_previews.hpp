@@ -6,7 +6,7 @@
 
 using namespace geode::prelude;
 
-class ExpandedPreviewsPopup : public geode::Popup<std::string> {
+class ExpandedPreviewsPopup : public geode::Popup {
 protected:
     std::string m_modId;
     int m_currentIndex = 1;
@@ -16,7 +16,7 @@ protected:
     CCMenuItemSpriteExtra* m_nextBtn = nullptr;
     TaskHolder<web::WebResponse> m_webListener;
 
-    bool setup(std::string modId) override;
+    bool init(std::string modId);
     void loadPreviewIndex(int index);
     void displayImageFromFile(const std::string& pathStr);
     void onPrevImage(CCObject* sender);
