@@ -1,12 +1,13 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/LevelInfoLayer.hpp>
 #include <Geode/utils/web.hpp>
+#include <asp/fs.hpp>
 
 using namespace geode::prelude;
 
 class $modify(MoreThingsThumbnailLayer, LevelInfoLayer) {
     struct Fields {
-        EventListener<web::WebTask> m_thumbListener;
+        TaskHolder<web::WebResponse> m_thumbListener;
         CCSprite* m_thumbSprite = nullptr;
     };
 
@@ -20,7 +21,7 @@ class $modify(MoreThingsThumbnailLayer, LevelInfoLayer) {
         (void)asp::fs::createDirAll(cacheDir);
         auto localFile = cacheDir / fmt::format("{}.webp", levelId);
 
-        if (asp::fs::exists(localFile)) {
+        if (localFile.exists()) {
             this->applyThumbnail(localFile.string());
             return true;
         }
@@ -31,14 +32,14 @@ class $modify(MoreThingsThumbnailLayer, LevelInfoLayer) {
         );
 
         auto req = web::WebRequest();
-        m_fields->m_thumbListener.bind([this, localFile](web::WebTask::Event* e) {
-            if (web::WebResponse* res = e->getValue()) {
-                if (res->ok() && res->into(localFile)) {
+        m_fields->m_thumbListener.spawn(
+            req.get(url),
+            [this, localFile](web::WebResponse res) {
+                if (res.ok() && res.into(localFile)) {
                     this->applyThumbnail(localFile.string());
                 }
             }
-        });
-        m_fields->m_thumbListener.setFilter(req.get(url));
+        );
 
         return true;
     }
