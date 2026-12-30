@@ -145,7 +145,7 @@ $on_mod(Loaded) {
     });
 
     if (auto jukebox = Loader::get()->getLoadedMod("fleym.nongd")) {
-        std::string myIndexUrl = "https://raw.githubusercontent" ".com/gael2ian2-blip/More-Things/main/jukebox_index.json";
+        std::string myIndexUrl = "https://raw.githubusercontent.com/gael2ian2-blip/More-Things/main/jukebox_index.json";
         auto indexes = jukebox->getSavedValue<matjson::Value>("indexes");
         if (indexes.isArray()) {
             bool exists = false;
