@@ -16,7 +16,7 @@
 			"version": ">=1.25.1",
 			"required": true
 		},
-		"cheeseworks.rats-library": {
+		"cheeseworks.api": {
 			"version": ">=1.0.0",
 			"required": true
 		},
