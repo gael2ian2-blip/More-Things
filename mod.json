@@ -2,15 +2,13 @@
 	"geode": "6.2.0",
 	"gd": {
 		"win": "2.2091",
-		"android": "2.2091",
-		"mac": "2.2091",
-		"ios": "2.2091"
+		"android": "2.2091"
 	},
 	"id": "gael7soy.more_things",
 	"name": "More Things",
-	"version": "v1.0.0",
+	"version": "v1.0.1",
 	"developer": "Gael7Soy",
-	"description": "Mega-mod con Mod Menu personalizable, previews expandidas, música extra para Jukebox e importador de TPs en More Icons.",
+	"description": "The ultimate mega-mod with a customizable Mod Menu, Gofles (Google) + GeoAI, Expanded Mod Previews, More Icons TP Importer, XXLify 100X and Jukebox Catalog.",
 	"dependencies": {
 		"geode.node-ids": {
 			"version": ">=1.25.1",
@@ -39,14 +37,15 @@
 		"geode.texture-loader": {
 			"version": ">=1.12.0",
 			"required": false
+		},
+		"ziegenhainy.xxlify": {
+			"version": ">=1.3.8",
+			"required": false
 		}
 	},
-	"settings": {
-		"menu-keybind": {
-			"name": "Tecla para abrir el Mod Menu",
-			"description": "Elige la tecla para abrir o cerrar el Mod Menu de More Things.",
-			"type": "keybind",
-			"default": "Tab"
-		}
+	"resources": {
+		"sprites": [
+			"logo.png"
+		]
 	}
 }
