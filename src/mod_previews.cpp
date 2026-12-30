@@ -52,7 +52,7 @@ void ExpandedPreviewsPopup::loadPreviewIndex(int index) {
     m_counterLabel->setString(fmt::format("Cargando preview #{}...", m_currentIndex).c_str());
 
     std::string url = fmt::format(
-        "https://raw.githubusercontent" ".com/gael2ian2-blip/More-Things/main/previews/{}/preview-{}.webp",
+        "https://raw.githubusercontent.com/gael2ian2-blip/More-Things/main/previews/{}/preview-{}.webp",
         m_modId,
         m_currentIndex
     );
