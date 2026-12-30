@@ -16,7 +16,7 @@ TPImporterPopup* TPImporterPopup::create() {
 bool TPImporterPopup::init() {
     if (!Popup::init(380.f, 260.f)) return false;
 
-    std::string title = fmt::format("More Things {}", Mod::get()->getVersion().toString());
+    std::string title = fmt::format("More Things {}", Mod::get()->getVersion().toVString());
     this->setTitle(title);
 
     auto winSize = m_mainLayer->getContentSize();
