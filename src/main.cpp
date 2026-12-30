@@ -32,7 +32,7 @@ protected:
     bool init() {
         if (!Popup::init(420.f, 260.f)) return false;
 
-        this->setTitle(fmt::format("More Things {}", Mod::get()->getVersion().toString()));
+        this->setTitle(fmt::format("More Things {}", Mod::get()->getVersion().toVString()));
         auto winSize = m_mainLayer->getContentSize();
 
         m_bgPanel = CCScale9Sprite::create("square02b_001.png");
