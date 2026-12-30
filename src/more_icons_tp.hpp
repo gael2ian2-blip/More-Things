@@ -21,7 +21,7 @@ protected:
     ScrollLayer* m_scrollLayer = nullptr;
     CCMenuItemSpriteExtra* m_restartBtn = nullptr;
     CCLabelBMFont* m_statusLabel = nullptr;
-    EventListener<web::WebTask> m_downloadListener;
+    TaskHolder<web::WebResponse> m_downloadListener;
 
     bool setup() override;
     void populateList(const std::vector<TPPackEntry>& packs);
