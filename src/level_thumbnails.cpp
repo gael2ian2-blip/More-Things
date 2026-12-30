@@ -17,11 +17,11 @@ class $modify(MoreThingsThumbnailLayer, LevelInfoLayer) {
 
         int levelId = level->m_levelID;
         auto cacheDir = Mod::get()->getSaveDir() / "thumbnails_cache";
-        std::filesystem::create_directories(cacheDir);
+        (void)asp::fs::createDirAll(cacheDir);
         auto localFile = cacheDir / fmt::format("{}.webp", levelId);
 
-        if (std::filesystem::exists(localFile)) {
-            this->applyThumbnail(localFile);
+        if (asp::fs::exists(localFile)) {
+            this->applyThumbnail(localFile.string());
             return true;
         }
 
@@ -34,7 +34,7 @@ class $modify(MoreThingsThumbnailLayer, LevelInfoLayer) {
         m_fields->m_thumbListener.bind([this, localFile](web::WebTask::Event* e) {
             if (web::WebResponse* res = e->getValue()) {
                 if (res->ok() && res->into(localFile)) {
-                    this->applyThumbnail(localFile);
+                    this->applyThumbnail(localFile.string());
                 }
             }
         });
@@ -43,13 +43,13 @@ class $modify(MoreThingsThumbnailLayer, LevelInfoLayer) {
         return true;
     }
 
-    void applyThumbnail(const std::filesystem::path& path) {
+    void applyThumbnail(const std::string& pathStr) {
         if (m_fields->m_thumbSprite) {
             m_fields->m_thumbSprite->removeFromParent();
             m_fields->m_thumbSprite = nullptr;
         }
 
-        auto spr = CCSprite::create(path.string().c_str());
+        auto spr = CCSprite::create(pathStr.c_str());
         if (!spr) return;
 
         auto winSize = CCDirector::sharedDirector()->getWinSize();
