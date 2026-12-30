@@ -14,7 +14,7 @@ protected:
     CCLabelBMFont* m_counterLabel = nullptr;
     CCMenuItemSpriteExtra* m_prevBtn = nullptr;
     CCMenuItemSpriteExtra* m_nextBtn = nullptr;
-    EventListener<web::WebTask> m_webListener;
+    TaskHolder<web::WebResponse> m_webListener;
 
     bool setup(std::string modId) override;
     void loadPreviewIndex(int index);
