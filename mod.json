@@ -2,50 +2,56 @@
 	"geode": "6.2.0",
 	"gd": {
 		"win": "2.2091",
-		"android": "2.2091"
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
 	},
-	"id": "gael7soy.more_things",
+	"id": "gael7soy.more-things",
 	"name": "More Things",
 	"version": "v1.0.1",
-	"developer": "Gael7Soy",
-	"description": "The ultimate mega-mod with a customizable Mod Menu, Gofles + GeoAI, Expanded Mod Previews, More Icons TP Importer, XXLify 100X and Jukebox Catalog.",
+	"developers": [
+		"Gael7Soy"
+	],
+	"description": "The ultimate mega-mod that expands your favorite mods, adds a customizable Mod Menu, and includes 11 full DemonLists!",
+	"links": {
+		"homepage": "https://github.io",
+		"source": "https://github.com"
+	},
+	"tags": [
+		"enhancement",
+		"interface",
+		"customization",
+		"utility",
+		"modmenu"
+	],
 	"dependencies": {
 		"geode.node-ids": {
-			"version": ">=1.25.1",
-			"required": true
-		},
-		"cheeseworks.api": {
-			"version": ">=1.0.0",
-			"required": true
-		},
-		"alphalaneous.alphas_geode_utils": {
-			"version": ">=1.3.0-beta.4",
+			"version": ">=v1.25.1",
 			"required": true
 		},
 		"prevter.imageplus": {
-			"version": ">=1.2.3",
+			"version": ">=v1.2.3",
 			"required": true
 		},
-		"fleym.nongd": {
-			"version": ">=3.9.1",
-			"required": false
+		"alphalaneous.alphas_geode_utils": {
+			"version": ">=v1.3.0-beta.4",
+			"required": true
 		},
 		"hiimjustin000.more_icons": {
-			"version": ">=3.0.2",
+			"version": ">=v3.0.2",
+			"required": false
+		},
+		"fleym.nongd": {
+			"version": ">=v3.9.1",
+			"required": false
+		},
+		"cvolton.betterinfo": {
+			"version": ">=v4.5.2",
 			"required": false
 		},
 		"geode.texture-loader": {
-			"version": ">=1.12.0",
-			"required": false
-		},
-		"ziegenhainy.xxlify": {
-			"version": ">=1.3.8",
+			"version": ">=v1.12.0",
 			"required": false
 		}
-	},
-	"resources": {
-		"sprites": [
-			"logo.png"
-		]
 	}
 }
